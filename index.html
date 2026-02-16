@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unidad 2 - Soporte Vital Básico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --ficde-azul: #0066cc;
+      --ficde-azul-claro: #3399ff;
+      --ficde-naranja: #ff9933;
+      --ficde-naranja-claro: #ffb366;
+      --ficde-verde: #00cc88;
+      --ficde-verde-claro: #66e6bb;
+      --ficde-lila: #9966ff;
+      --ficde-lila-claro: #bb99ff;
+      --bg-claro: #ffffff;
+      --bg-gris: #f5f7fa;
+      --texto-oscuro: #1a1a2e;
+      --texto-medio: #4a5568;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #000;
+      color: var(--texto-oscuro);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top left, rgba(0,87,168,0.35), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(247,147,30,0.4), transparent 55%),
+                  #020617;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-claro);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 3px solid var(--ficde-azul);
+    }
+
+    .slide {
+  flex: 1;
+  padding: 45px 55px 100px 55px;
+  font-size: 1.45rem;
+  line-height: 1.75;
+      display: none;
+      background: var(--bg-claro);
+      color: var(--texto-oscuro);
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 8px;
+    }
+    .slide::-webkit-scrollbar-track {
+      background: rgba(0,102,204,0.1);
+      border-radius: 10px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: var(--ficde-azul);
+      border-radius: 10px;
+    }
+    .slide::-webkit-scrollbar-thumb:hover {
+      background: var(--ficde-azul-claro);
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--ficde-azul);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ficde-naranja);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 64px;
+      line-height: 1.1;
+      color: var(--ficde-azul);
+    }
+
+    h2 {
+      font-size: 52px;
+      line-height: 1.2;
+      color: var(--ficde-azul);
+    }
+
+    h3 {
+      font-size: 40px;
+      color: var(--ficde-naranja);
+    }
+
+    p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--texto-oscuro);
+    }
+
+    .highlight {
+      color: var(--ficde-naranja);
+    }
+
+    .accent {
+      color: #38bdf8;
+    }
+
+    .layout-two {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      height: calc(100% - 60px);
+      margin-top: 10px;
+    }
+
+    .layout-one {
+      margin-top: 16px;
+      height: calc(100% - 70px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 20px;
+      border: 3px solid var(--ficde-azul-claro);
+      box-shadow: 0 6px 18px rgba(0,102,204,0.15);
+    }
+
+    .card-soft {
+      background: white;
+      border-radius: 10px;
+      padding: 14px 18px;
+      border: 2px solid var(--ficde-azul-claro);
+      box-shadow: 0 4px 12px rgba(0,102,204,0.1);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ficde-lila);
+      margin-bottom: 8px;
+    }
+
+    ul, ol {
+      margin: 8px 0 0 20px;
+      padding: 0;
+      color: var(--texto-oscuro);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    li + li {
+      margin-top: 4px;
+    }
+
+    .pill-short {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--ficde-naranja);
+      color: white;
+    }
+
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .table-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr;
+      gap: 12px;
+      font-size: 15px;
+      margin-top: 12px;
+    }
+
+    .table-col {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--ficde-azul-claro);
+      box-shadow: 0 4px 12px rgba(0,102,204,0.08);
+    }
+
+    .table-col h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: var(--ficde-azul);
+    }
+
+    .label-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: var(--ficde-azul-claro);
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ficde-azul-claro);
+      color: var(--ficde-azul);
+      background: white;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+    }
+
+    .tag.tag-1 { background: linear-gradient(135deg, #0ea5e9, #0369a1); color:white; border:none; }
+    .tag.tag-2 { background: linear-gradient(135deg, #22c55e, #15803d); color:white; border:none; }
+    .tag.tag-3 { background: linear-gradient(135deg, #fbbf24, #d97706); color:white; border:none; }
+    .tag.tag-4 { background: linear-gradient(135deg, #f97316, #c2410c); color:white; border:none; }
+
+    .agenda-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .agenda-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--texto-oscuro);
+    }
+
+    .agenda-bullet {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--ficde-naranja), var(--ficde-naranja-claro));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #e3f2fd, #fff3e0);
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px dashed var(--ficde-azul);
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .question-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ficde-azul);
+    }
+
+    .question-body {
+      color: var(--texto-oscuro);
+    }
+
+    .question-hint {
+      font-size: 13px;
+      color: var(--texto-medio);
+    }
+
+    .cases-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .case-pill {
+      background: white;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 2px solid var(--ficde-azul-claro);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,102,204,0.08);
+    }
+
+    .case-card {
+      background: white;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 2px solid var(--ficde-azul-claro);
+      font-size: 13px;
+      min-height: 64px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,102,204,0.08);
+    }
+
+    .hidden-answer {
+  display: none;
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #f3f4ff;
+      border: 2px solid var(--ficde-lila-claro);
+      color: var(--ficde-lila);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ficde-naranja);
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .persona-bubble {
+      position: fixed;
+      right: 120px;
+      bottom: 70px;
+      max-width: 280px;
+      background: white;
+      border-radius: 16px;
+      padding: 14px 18px;
+      border: 3px solid var(--ficde-lila);
+      box-shadow: 0 8px 24px rgba(153,102,255,0.3);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--texto-oscuro);
+      z-index: 50;
+      display: none;
+    }
+
+    .persona-bubble::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      bottom: 20px;
+      border-width: 10px 0 10px 12px;
+      border-style: solid;
+      border-color: transparent transparent transparent white;
+    }
+
+    .persona-label {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ficde-lila);
+      margin-bottom: 6px;
+    }
+
+    .persona-name {
+      font-weight: 600;
+      color: var(--texto-oscuro);
+    }
+
+    .persona-avatar {
+      position: fixed;
+      right: 20px;
+      bottom: 60px;
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--ficde-naranja-claro), var(--ficde-naranja));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(255,153,51,0.4);
+      border: 4px solid white;
+      z-index: 60;
+    }
+
+    .persona-avatar img {
+      max-width: 75px;
+      max-height: 75px;
+      display: block;
+      border-radius: 999px;
+    }
+
+    .footer {
+      height: 50px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-top: 3px solid var(--ficde-azul);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      color: var(--texto-medio);
+    }
+
+    .footer-left strong {
+      color: var(--ficde-azul);
+      font-weight: 700;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      border: none;
+      outline: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: white;
+      color: var(--ficde-azul);
+      border: 2px solid var(--ficde-azul);
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: var(--ficde-azul-claro);
+      color: white;
+      border-color: var(--ficde-azul-claro);
+    }
+
+    .btn-nav.primary {
+      background: var(--ficde-naranja);
+      color: white;
+      border-color: var(--ficde-naranja);
+    }
+
+    .btn-nav.primary:hover {
+      background: var(--ficde-naranja-claro);
+      border-color: var(--ficde-naranja-claro);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.6);
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, var(--ficde-azul), var(--ficde-naranja));
+    }
+
+    .kbd {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(148,163,184,0.7);
+      color: #9ca3af;
+      background: rgba(15,23,42,0.9);
+    }
+
+    /* Panel de controles (música / sonidos) */
+    .controls-panel {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      border: none;
+      outline: none;
+      border-radius: 12px;
+      background: white;
+      border: 2px solid var(--ficde-azul);
+      color: var(--ficde-azul);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--ficde-azul-claro);
+      border-color: var(--ficde-azul-claro);
+      color: white;
+    }
+
+    .icon-btn.active {
+      background: var(--ficde-naranja);
+      color: white;
+      border-color: var(--ficde-naranja);
+    }
+
+    /* Modal de video */
+    .video-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+    }
+
+    .video-modal {
+      width: 80%;
+      max-width: 960px;
+      background: #020617;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #e5e7eb;
+    }
+
+    .video-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .video-close-btn {
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    video {
+      width: 100%;
+      max-height: 70vh;
+      background: #000;
+    }
+
+    @media (max-width: 900px) {
+      .deck {
+        max-width: 100vw;
+        border-radius: 0;
+      }
+      .layout-two {
+        grid-template-columns: 1fr;
+      }
+      .columns-2, .columns-3, .agenda-list, .cases-row {
+        grid-template-columns: 1fr;
+      }
+      .persona-bubble, .persona-avatar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Música de fondo -->
+  <audio id="bgMusic" src="lofi.mp3" loop></audio>
+
+  <div class="deck">
+    <!-- Controles superiores -->
+    <div class="controls-panel">
+      <button class="icon-btn" id="musicBtn" title="Música de fondo (M)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13M9 9l12-2M9 18c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </button>
+      <button class="icon-btn active" id="soundBtn" title="Efectos de sonido (S)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- SLIDE 1: Portada -->
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          MANUAL DEL ALUMNO · FICDE
+        </div>
+        <span class="pill-short">Unidad 2</span>
+      </div>
+      <div class="layout-two">
+        <div>
+          <h1>
+            Soporte Vital<br />
+            <span class="highlight">Básico</span>
+          </h1>
+          <p style="margin-top:14px;max-width:520px;">
+  En esta unidad vas a entrenar la respuesta inicial ante el <strong>paro cardiorrespiratorio</strong>
+  en adultos, niños y recién nacidos, siguiendo las guías internacionales 2025 de RCP básica.
+</p>
+          <div class="tag-row">
+            <span class="tag tag-1" data-jump-to="4">RCP adulto</span>
+            <span class="tag tag-2" data-jump-to="10">RCP pediátrica</span>
+            <span class="tag tag-3" data-jump-to="17">Reanimación neonatal</span>
+            <span class="tag tag-4" data-jump-to="23">Casos integradores</span>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="card-title">Objetivos de la clase</div>
+            <ul>
+              <li>Aplicar la secuencia de <strong>Soporte Vital Básico</strong> en el adulto.</li>
+              <li>Reconocer las <strong>diferencias clave</strong> de la RCP pediátrica.</li>
+              <li>Describir los pasos iniciales de la <strong>reanimación neonatal</strong>.</li>
+            </ul>
+          </div>
+          <p style="font-size:13px;color:#9ca3af;margin-top:14px;">
+            Contenidos alineados con guías AHA/ERC 2025 de RCP y SVB.
+          </p>
+        </div>
+      </div>
+      <div class="persona-bubble">
+        <div class="persona-label">Fede Bot</div>
+        <div class="persona-name">Hoy vamos a practicar RCP de verdad</div>
+        <p style="margin-top:4px;font-size:13px;">
+          La calidad de tus compresiones y ventilaciones puede cambiar el pronóstico de un paciente
+          en segundos.
+        </p>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Agenda -->
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          PLAN DE LA CLASE
+        </div>
+        <span class="pill-short">Vista general</span>
+      </div>
+      <div class="layout-one">
+        <div>
+          <h2>¿Qué vamos a ver hoy?</h2>
+          <p style="margin-top:10px;max-width:540px;">
+            Organizamos el Soporte Vital Básico en tres escenarios: adulto, pediátrico y neonato.
+            Cada uno tiene particularidades, pero comparten una misma lógica de cadena de supervivencia.
+          </p>
+        </div>
+        <div class="agenda-list">
+          <div class="agenda-item">
+            <div class="agenda-bullet">1</div>
+            <div>
+              <strong>Conceptos básicos de SVB</strong><br />
+              Cadena de supervivencia, roles, seguridad de la escena.
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-bullet">2</div>
+            <div>
+              <strong>RCP en adulto</strong><br />
+              Reconocimiento, RCP de alta calidad y uso precoz del DEA.
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-bullet">3</div>
+            <div>
+              <strong>RCP en pediatría</strong><br />
+              Adaptaciones en niños y lactantes, secuencia 1 reanimador vs 2 reanimadores.
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-bullet">4</div>
+            <div>
+              <strong>Reanimación neonatal</strong><br />
+              Transición al extraútero, prioridad ventilatoria y decisión de compresiones.
+            </div>
+          </div>
+        </div>
+        <div class="card-soft">
+          <span class="card-title">Cómo trabajaremos</span>
+          <p style="font-size:14px;margin-top:4px;">
+            Vamos a combinar explicaciones breves con mini actividades y casos clínicos para que puedas
+            practicar el algoritmo mental de RCP antes de hacerlo en el maniquí.
+          </p>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Cadena de supervivencia -->
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          SOPORTE VITAL BÁSICO
+        </div>
+        <span class="pill-short">Cadena de supervivencia</span>
+      </div>
+      <div class="layout-two">
+        <div>
+          <h2>La cadena de supervivencia 2025</h2>
+          <p style="margin-top:8px;max-width:560px;">
+            Las guías AHA/ERC 2025 describen una cadena de supervivencia que incluye reconocimiento,
+            activación del sistema, RCP de alta calidad, desfibrilación precoz, cuidados posparo y recuperación.
+          </p>
+          <div class="card-soft" style="margin-top:10px;">
+            <div class="card-title">Eslabones clave</div>
+            <ul>
+              <li>Reconocer el paro y pedir ayuda.</li>
+              <li>Iniciar RCP de alta calidad sin demora.</li>
+              <li>Usar el DEA tan pronto esté disponible.</li>
+              <li>Asegurar traslado y cuidados avanzados.</li>
+              <li>Rehabilitación y recuperación tras el alta.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-soft">
+          <div class="card-title">Adulto vs pediátrico vs neonato</div>
+          <ul>
+            <li>Adulto: foco en <strong>paro súbito</strong>, compresiones y desfibrilación precoz.</li>
+            <li>Niño: énfasis en <strong>prevención</strong> y causas respiratorias de paro.</li>
+            <li>Neonato: prioridad absoluta a la <strong>ventilación efectiva</strong> tras el nacimiento.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-bubble">
+        <div class="persona-label">Fede Bot</div>
+        <p style="margin-top:2px;font-size:13px;">
+          Un mismo concepto, tres contextos. Si entendés la lógica, adaptás rápido tu respuesta.
+        </p>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Disparador -->
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          DISPARADOR
+        </div>
+        <span class="pill-short">3 escenas, 3 edades</span>
+      </div>
+      <div class="layout-one">
+        <h2>¿Qué tiene en común esta escena?</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          Imaginá que llegás a tres escenarios distintos: un adulto colapsado en la vía pública,
+          un niño en una pileta y un recién nacido que no llora en sala de partos. ¿Qué pasos se repiten,
+          qué cambia?
+        </p>
+     <div class="cases-row">
+  <div class="case-pill" data-reveal-answer="ans-case-adulto">
+    <strong>Adulto</strong><br />
+    Colapso súbito en la calle, no responde y no respira normalmente.
+    <div id="ans-case-adulto" class="hidden-answer">
+      Respuesta: Seguridad de la escena → comprobar respuesta → pedir ayuda/activar SEM y pedir DEA → iniciar RCP.
+    </div>
+  </div>
+
+  <div class="case-pill" data-reveal-answer="ans-case-nino">
+    <strong>Niño</strong><br />
+    Encontrado en la pileta, extraído por la familia, respira con dificultad.
+    <div id="ans-case-nino" class="hidden-answer">
+      Respuesta: Seguridad → evaluar respiración/obstrucción → activar SEM; si no respira o está inconsciente, iniciar RCP pediátrica (priorizando ventilación).
+    </div>
+  </div>
+
+  <div class="case-pill" data-reveal-answer="ans-case-neonato">
+    <strong>Neonato</strong><br />
+    Recién nacido flácido, sin llanto efectivo a los 30 segundos del nacimiento.
+    <div id="ans-case-neonato" class="hidden-answer">
+      Respuesta: Calor/secar/estimular y posición vía aérea → si no respira, iniciar ventilación a presión positiva; compresiones solo si FC <60/min pese a ventilación efectiva.
+    </div>
+  </div>
+</div>
+        <div class="question-card" style="margin-top:16px;">
+          <div class="question-title">Pregunta para el grupo</div>
+          <div class="question-body">
+            ¿Cuál es tu <span class="highlight">primer reflejo</span> en cada escenario?
+          </div>
+          <div class="question-hint">
+            Pista: pensá siempre en seguridad, respuesta, respiración y activación del sistema.
+          </div>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- BLOQUE ADULTO -->
+
+    <!-- SLIDE 5: Introducción adulto -->
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          BLOQUE 1
+        </div>
+        <span class="pill-short">RCP adulto</span>
+      </div>
+      <div class="layout-one">
+        <h2>Adulto: RCP de alta calidad</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          Las guías AHA 2025 insisten en que la calidad de las compresiones torácicas es el factor
+          más influyente en la supervivencia del paro cardiorrespiratorio extrahospitalario.
+        </p>
+        <div class="card-soft">
+          <div class="card-title">Componentes de RCP de alta calidad</div>
+          <ul>
+            <li>Frecuencia de 100–120 compresiones por minuto.</li>
+            <li>Profundidad de al menos 5 cm pero no más de 6 cm en adultos.</li>
+            <li>Permitir <strong>reexpansión completa</strong> del tórax entre compresiones.</li>
+            <li>Minimizar interrupciones (&lt;10 segundos).</li>
+            <li>Evitar hiperventilar; relación estándar 30:2 con ventilación eficaz.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Secuencia adulto -->
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP ADULTO
+        </div>
+        <span class="pill-short">Algoritmo básico</span>
+      </div>
+      <div class="layout-two">
+        <div>
+          <h2>Secuencia de SVB en adulto</h2>
+          <p style="margin-top:8px;max-width:580px;">
+            El algoritmo adulto se basa en el reconocimiento rápido del paro, la activación del sistema
+            de emergencias y la RCP inmediata con compresiones torácicas.
+          </p>
+          <ol style="margin-top:10px;">
+            <li>Garantizar seguridad de la escena y <strong>comprobar respuesta</strong>.</li>
+            <li>Si no responde: pedir ayuda y activar al SEM; pedir DEA.</li>
+            <li>Valorar respiración normal y pulso (si está entrenado) en ≤10 segundos.</li>
+            <li>Si no respira o jadea y no hay pulso: iniciar RCP 30:2.</li>
+            <li>En cuanto llegue el DEA: encender, colocar parches y seguir indicaciones.</li>
+          </ol>
+        </div>
+        <div class="card-soft">
+          <div class="card-title">Puntos finos 2025</div>
+          <ul>
+            <li>En testigos no entrenados se acepta RCP solo con manos, guiada por el despachador.</li>
+            <li>En sospecha de causa respiratoria, priorizar ventilaciones si el reanimador está entrenado.</li>
+            <li>Colocar el DEA incluso si ya se inició RCP, sin retrasar compresiones más de lo imprescindible.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-bubble">
+        <div class="persona-label">Fede Bot</div>
+        <p style="margin-top:2px;font-size:13px;">
+          No hay RCP perfecta sin compresiones profundas, rítmicas y casi sin pausas.
+        </p>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Uso de DEA -->
+    <section class="slide" data-index="6">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP ADULTO
+        </div>
+        <span class="pill-short">DEA</span>
+      </div>
+      <div class="layout-one">
+        <h2>DEA: desfibrilación precoz</h2>
+        <p style="margin-top:8px;max-width:620px;">
+          El DEA permite identificar ritmos desfibrilables y administrar una descarga temprana, lo que
+          aumenta significativamente la supervivencia en paro por fibrilación ventricular o TV sin pulso.
+        </p>
+        <div class="card-soft">
+          <div class="card-title">Pasos prácticos</div>
+          <ul>
+            <li>Encender el DEA tan pronto llega al escenario.</li>
+            <li>Colocar parches autoadhesivos en tórax desnudo según diagrama del equipo.</li>
+            <li>Seguir instrucciones de voz: “analizando” → no tocar al paciente.</li>
+            <li>Si indica descarga: despejar, anunciar “¡descarga!” y pulsar el botón.</li>
+            <li>Retomar compresiones inmediatamente después de la descarga, sin revalorar pulso.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Actividad adulto -->
+    <section class="slide" data-index="7">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP ADULTO
+        </div>
+        <span class="pill-short">Mini actividad</span>
+      </div>
+      <div class="layout-one">
+        <h2>Ordená los pasos</h2>
+        <p style="margin-top:8px;max-width:620px;">
+          Tocá cada tarjeta para ver la respuesta sugerida en el orden correcto.
+        </p>
+        <div class="columns-3">
+          <div class="case-card" data-reveal-answer="ans-ad-1">
+            <strong>Paso 1</strong><br />
+            Llegás y ves a un adulto tendido en el suelo.
+            <div id="ans-ad-1" class="hidden-answer">
+              → Asegurar escena y comprobar respuesta con estímulo verbal y táctil.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-ad-2">
+            <strong>Paso 2</strong><br />
+            No responde a tu llamado.
+            <div id="ans-ad-2" class="hidden-answer">
+              → Pedir ayuda, activar SEM y solicitar un DEA.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-ad-3">
+            <strong>Paso 3</strong><br />
+            No respira normalmente y no sentís pulso en 10 segundos.
+            <div id="ans-ad-3" class="hidden-answer">
+              → Iniciar compresiones 30:2 en el centro del tórax, 100–120/min.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Errores frecuentes adulto -->
+    <section class="slide" data-index="8">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP ADULTO
+        </div>
+        <span class="pill-short">Errores típicos</span>
+      </div>
+      <div class="layout-one">
+        <h2>Lo que más arruina la RCP</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          Estudios observacionales muestran que compresiones demasiado superficiales, pausas largas
+          y ventilaciones excesivas empeoran la perfusión coronaria y cerebral.
+        </p>
+        <div class="card-soft">
+          <div class="card-title">Evitar</div>
+          <ul>
+            <li>Compresiones “suaves” por miedo a fracturas → no generan flujo efectivo.</li>
+            <li>Pausar más de 10 segundos para chequear pulso o analizar monitor.</li>
+            <li>Ventilar rápido y con gran volumen → aumenta presión intratorácica y reduce retorno venoso.</li>
+            <li>Olvidar rotar al compresor cada 2 minutos para evitar fatiga.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-bubble">
+        <div class="persona-label">Fede Bot</div>
+        <p style="margin-top:2px;font-size:13px;">
+          Mejor una RCP “intensa y prolija” que tibia y llena de pausas.
+        </p>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Video RCP adulto -->
+    <section class="slide" data-index="9">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP ADULTO
+        </div>
+        <span class="pill-short">Video</span>
+      </div>
+      <div class="layout-one">
+        <h2>Observá una secuencia completa</h2>
+        <p style="margin-top:8px;max-width:620px;">
+          Utilizá este video para reconocer la postura, la velocidad de las compresiones y la coordinación
+          con el DEA en un paro extrahospitalario simulado.
+        </p>
+        <button class="btn-nav primary" data-video-src="rcp_adulto.mp4" data-next-slide="none" style="margin-top:12px;">
+          Ver video de RCP en adulto
+        </button>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- BLOQUE PEDIÁTRICO -->
+
+    <!-- SLIDE 11: Intro pediátrico -->
+    <section class="slide" data-index="10">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          BLOQUE 2
+        </div>
+        <span class="pill-short">RCP pediátrica</span>
+      </div>
+      <div class="layout-one">
+        <h2>No es un adulto pequeño</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          Las guías AHA 2025 para RCP pediátrica remarcan que las causas de paro en niños suelen ser
+          respiratorias o circulatorias progresivas, no eventos eléctricos súbitos.
+        </p>
+        <div class="card-soft">
+          <div class="card-title">Implicancias para el SVB</div>
+          <ul>
+            <li>Mayor énfasis en ventilaciones eficaces y oxigenación.</li>
+            <li>Prevención y detección precoz de deterioro (signos de dificultad respiratoria, shock).</li>
+            <li>Adaptación de profundidad y técnica de compresión según edad y tamaño.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-bubble">
+        <div class="persona-label">Fede Bot</div>
+        <p style="margin-top:2px;font-size:13px;">
+          La clave en pediatría muchas veces es evitar que el niño llegue al paro.
+        </p>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_pediatrico.gif" alt="Fede Bot pediátrico" />
+      </div>
+    </section>
+
+    <!-- SLIDE 12: Algoritmo pediátrico 1 reanimador -->
+    <section class="slide" data-index="11">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP PEDIÁTRICA
+        </div>
+        <span class="pill-short">1 reanimador</span>
+      </div>
+      <div class="layout-two">
+        <div>
+          <h2>Secuencia pediátrica (1 reanimador)</h2>
+          <p style="margin-top:8px;max-width:580px;">
+            Para lactantes y niños sin signos de pubertad se aplican las recomendaciones de SVB pediátrico.
+          </p>
+          <ol style="margin-top:10px;">
+            <li>Comprobar seguridad, respuesta y respiración.</li>
+            <li>Si estás solo y sin teléfono: dar 2 minutos de RCP antes de ir a buscar ayuda.</li>
+            <li>Relación compresión-ventilación 30:2 con 1 reanimador.</li>
+            <li>Profundidad ≈ 1/3 del diámetro anteroposterior del tórax (unos 4 cm en lactantes, 5 cm en niños).</li>
+            <li>Usar técnica de dos dedos en lactantes, talón de una o dos manos en niños.</li>
+          </ol>
+        </div>
+        <div class="card-soft">
+          <div class="card-title">Recordá</div>
+          <ul>
+            <li>Considerar causas reversibles: hipoxia, hipovolemia, trauma, anafilaxia.</li>
+            <li>Usar DEA pediátrico o parches con atenuación si los hay; si no, DEA estándar.</li>
+            <li>Sacar al niño del agua, secar tórax rápido antes de aplicar parches.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_pediatrico.gif" alt="Fede Bot pediátrico" />
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 2 reanimadores pediátrico -->
+    <section class="slide" data-index="12">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP PEDIÁTRICA
+        </div>
+        <span class="pill-short">2 reanimadores</span>
+      </div>
+      <div class="layout-two">
+        <div>
+          <h2>Cuando somos dos</h2>
+          <p style="margin-top:8px;max-width:580px;">
+            Con dos reanimadores, las guías permiten mejorar la calidad de compresiones y ventilaciones
+            y ajustar la relación compresión-ventilación.
+          </p>
+          <ol style="margin-top:10px;">
+            <li>Uno se encarga de las compresiones, el otro de la vía aérea y las ventilaciones.</li>
+            <li>Relación compresión-ventilación 15:2 en lactantes y niños.</li>
+            <li>Rotar roles cada 2 minutos para evitar fatiga.</li>
+            <li>Usar técnica de dos pulgares rodeando el tórax para lactantes cuando haya 2 reanimadores.</li>
+          </ol>
+        </div>
+        <div class="card-soft">
+          <div class="card-title">Bonus</div>
+          <ul>
+            <li>Si hay vía aérea avanzada, pasar a compresiones continuas con 1 ventilación cada 2–3 segundos.</li>
+            <li>Coordinar con el equipo para minimizar pausas al usar DEA.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_pediatrico.gif" alt="Fede Bot pediátrico" />
+      </div>
+    </section>
+
+    <!-- SLIDE 14: Actividad pediátrica -->
+    <section class="slide" data-index="13">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP PEDIÁTRICA
+        </div>
+        <span class="pill-short">Mini actividad</span>
+      </div>
+      <div class="layout-one">
+        <h2>¿Qué harías primero?</h2>
+        <p style="margin-top:8px;max-width:620px;">
+          Toca cada caso y justificá mentalmente tu decisión antes de revelar la respuesta.
+        </p>
+        <div class="columns-3">
+          <div class="case-card" data-reveal-answer="ans-ped-1">
+            <strong>Caso 1</strong><br />
+            Lactante sin respuesta, sin respiración visible. Estás solo, sin teléfono.
+            <div id="ans-ped-1" class="hidden-answer">
+              → Iniciar RCP 30:2 durante unos 2 minutos antes de salir a buscar ayuda.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-ped-2">
+            <strong>Caso 2</strong><br />
+            Niño de 8 años colapsa frente a vos en un club, hay más personas cerca.
+            <div id="ans-ped-2" class="hidden-answer">
+              → Pedir a alguien que llame al SEM y busque DEA mientras vos iniciás RCP.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-ped-3">
+            <strong>Caso 3</strong><br />
+            Lactante con pulso &gt;60/min pero respiración agónica.
+            <div id="ans-ped-3" class="hidden-answer">
+              → Ventilaciones de rescate asistidas sin compresiones, reevaluando frecuencia cardíaca.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_pediatrico.gif" alt="Fede Bot pediátrico" />
+      </div>
+    </section>
+
+    <!-- SLIDE 15: Obstrucción vía aérea pediátrica -->
+    <section class="slide" data-index="14">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP PEDIÁTRICA
+        </div>
+        <span class="pill-short">OVACE</span>
+      </div>
+      <div class="layout-one">
+        <h2>Obstrucción de la vía aérea por cuerpo extraño</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          El manejo de la OVACE en niños se centra en detectar la obstrucción grave (tos inefectiva,
+          imposibilidad de hablar o llorar, cianosis) y actuar de inmediato.
+        </p>
+        <div class="card-soft">
+          <div class="card-title">Principios básicos</div>
+          <ul>
+            <li>Si la tos es efectiva, animar a seguir tosiendo y vigilar.</li>
+            <li>En obstrucción grave en niño consciente: compresiones abdominales (maniobra de Heimlich).</li>
+            <li>En lactantes: golpes interescapulares y compresiones torácicas, no abdominales.</li>
+            <li>Si el paciente pierde la conciencia: iniciar RCP y buscar cuerpo extraño visible en la boca.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_pediatrico.gif" alt="Fede Bot pediátrico" />
+      </div>
+    </section>
+
+    <!-- SLIDE 16: Video pediátrico -->
+    <section class="slide" data-index="15">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP PEDIÁTRICA
+        </div>
+        <span class="pill-short">Video</span>
+      </div>
+      <div class="layout-one">
+        <h2>Secuencia de RCP pediátrica</h2>
+        <p style="margin-top:8px;max-width:620px;">
+          Observá la postura, la profundidad relativa de las compresiones y cómo se organiza el equipo
+          cuando hay dos reanimadores.
+        </p>
+        <button class="btn-nav primary" data-video-src="rcp_pediatrica.mp4" data-next-slide="none" style="margin-top:12px;">
+          Ver video de RCP pediátrica
+        </button>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_pediatrico.gif" alt="Fede Bot pediátrico" />
+      </div>
+    </section>
+
+    <!-- SLIDE 17: Resumen comparativo adulto/pediátrico -->
+    <section class="slide" data-index="16">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP BÁSICA
+        </div>
+        <span class="pill-short">Adulto vs pediátrico</span>
+      </div>
+      <div class="layout-one">
+        <h2>Similitudes y diferencias</h2>
+        <div class="table-grid">
+          <div class="table-col">
+            <div class="label-chip">En común</div>
+            <h3 class="accent">Lo que siempre se mantiene</h3>
+            <ul>
+              <li>Seguridad de la escena, respuesta, respiración y activación SEM.</li>
+              <li>Compresiones en el centro del tórax, 100–120/min.</li>
+              <li>Minimizar interrupciones y permitir reexpansión torácica.</li>
+              <li>Uso de DEA tan pronto esté disponible.</li>
+            </ul>
+          </div>
+          <div class="table-col">
+            <div class="label-chip">Diferencias</div>
+            <h3 class="highlight">Lo que cambia</h3>
+            <ul>
+              <li>Profundidad: al menos 5 cm en adultos; 1/3 del tórax en niños y lactantes.</li>
+              <li>Relación 30:2 adulto / 30:2 con 1 reanimador y 15:2 con 2 reanimadores en pediatría.</li>
+              <li>Técnica de manos vs dedos/pulgares según tamaño.</li>
+              <li>Énfasis mayor en ventilación en pediatría.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- BLOQUE NEONATO -->
+
+    <!-- SLIDE 18: Intro neonato -->
+    <section class="slide" data-index="17">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          BLOQUE 3
+        </div>
+        <span class="pill-short">Reanimación neonatal</span>
+      </div>
+      <div class="layout-one">
+        <h2>El recién nacido que no respira</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          Las guías AHA/AAP y ERC 2025 de reanimación neonatal enfatizan que el objetivo principal es
+          establecer una ventilación eficaz durante la transición a la vida extrauterina.
+        </p>
+        <div class="card-soft">
+          <div class="card-title">Principios clave</div>
+          <ul>
+            <li>Preparación del equipo y plan antes del nacimiento.</li>
+            <li>Control de temperatura (mantener normotermia).</li>
+            <li>Manejo del cordón umbilical según vigor del recién nacido.</li>
+            <li>Evaluación rápida: término, tono, respiración/llanto.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_neonato.gif" alt="Fede Bot neonatología" />
+      </div>
+    </section>
+
+    <!-- SLIDE 19: Algoritmo inicial neonato -->
+    <section class="slide" data-index="18">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          REANIMACIÓN NEONATAL
+        </div>
+        <span class="pill-short">Primeros 60 segundos</span>
+      </div>
+      <div class="layout-two">
+        <div>
+          <h2>El “minuto de oro”</h2>
+          <p style="margin-top:8px;max-width:580px;">
+            El objetivo es iniciar ventilación eficaz en el primer minuto de vida en los recién nacidos
+            que la requieran.
+          </p>
+          <ol style="margin-top:10px;">
+            <li>Secar, estimular suavemente y posicionar la vía aérea.</li>
+            <li>Si no respira o tiene respiración agónica: iniciar ventilación a presión positiva.</li>
+            <li>Usar T‑piece o bolsa/máscara; frecuencia ≈ 30 ventilaciones/min con tiempo inspiratorio ≈1 s.</li>
+            <li>Reevaluar frecuencia cardíaca y respiración cada 30 segundos.</li>
+          </ol>
+        </div>
+        <div class="card-soft">
+          <div class="card-title">Detalles técnicos</div>
+          <ul>
+            <li>Monitorizar saturación preductal con oximetría y ajustar FiO₂ según objetivos de SpO₂ por minuto.</li>
+            <li>T-piece es preferido sobre bolsa auto inflable cuando está disponible.</li>
+            <li>En prematuros: atención especial a temperatura y presión de ventilación.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_neonato.gif" alt="Fede Bot neonatología" />
+      </div>
+    </section>
+
+    <!-- SLIDE 20: Cuándo añadir compresiones en neonato -->
+    <section class="slide" data-index="19">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          REANIMACIÓN NEONATAL
+        </div>
+        <span class="pill-short">Compresiones</span>
+      </div>
+      <div class="layout-one">
+        <h2>Cuando la ventilación no alcanza</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          En neonatos, las compresiones torácicas se inician solo si, tras 30 segundos de ventilación
+          eficaz, la frecuencia cardíaca sigue por debajo de 60 latidos por minuto.
+        </p>
+        <div class="card-soft">
+          <div class="card-title">Esquema 3:1</div>
+          <ul>
+            <li>Relación compresión-ventilación 3:1 (90 compresiones y 30 ventilaciones/min).</li>
+            <li>Profundidad ≈ 1/3 del diámetro anteroposterior del tórax. [web:37]</li>
+            <li>Técnica preferida: dos pulgares en el esternón con manos rodeando el tórax.</li>
+            <li>Reevaluar frecuencia cardíaca cada 30 segundos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-bubble">
+        <div class="persona-label">Fede Bot</div>
+        <p style="margin-top:2px;font-size:13px;">
+          En neonatos, sin ventilación efectiva ninguna compresión va a salvar al bebé. Primero aire, después compresiones.
+        </p>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_neonato.gif" alt="Fede Bot neonatología" />
+      </div>
+    </section>
+
+    <!-- SLIDE 21: Consideraciones especiales neonato -->
+    <section class="slide" data-index="20">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          REANIMACIÓN NEONATAL
+        </div>
+        <span class="pill-short">Detalles críticos</span>
+      </div>
+      <div class="layout-one">
+        <h2>Detalles que cambian pronósticos</h2>
+        <div class="card-soft">
+          <div class="card-title">Puntos de las guías 2025</div>
+          <ul>
+            <li>Manejo cuidadoso del cordón (pinzamiento demorado cuando es posible y seguro).</li>
+            <li>Mantener normotermia (36,5–37,5 °C) evitando hipotermia o hipertermia.</li>
+            <li>Monitorizar y documentar tiempos: cordón, inicio de ventilación, Apgar, frecuencia cardíaca.</li>
+            <li>Activar protocolos de hipotermia terapéutica cuando se sospeche HIE y sea elegible.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_neonato.gif" alt="Fede Bot neonatología" />
+      </div>
+    </section>
+
+    <!-- SLIDE 22: Actividad neonatal -->
+    <section class="slide" data-index="21">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          REANIMACIÓN NEONATAL
+        </div>
+        <span class="pill-short">Mini actividad</span>
+      </div>
+      <div class="layout-one">
+        <h2>¿Ventilar, comprimir o observar?</h2>
+        <p style="margin-top:8px;max-width:620px;">
+          Decidí qué intervención corresponde según la frecuencia cardíaca y la respiración.
+        </p>
+        <div class="columns-3">
+          <div class="case-card" data-reveal-answer="ans-neo-1">
+            <strong>Caso 1</strong><br />
+            Recién nacido a término, llora, FC &gt;100/min, buen tono.
+            <div id="ans-neo-1" class="hidden-answer">
+              → Solo cuidados de rutina: secar, mantener temperatura, contacto piel con piel.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-neo-2">
+            <strong>Caso 2</strong><br />
+            No respira, FC 80/min tras secado y estimulación.
+            <div id="ans-neo-2" class="hidden-answer">
+              → Iniciar ventilación a presión positiva, reevaluar en 30 segundos.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-neo-3">
+            <strong>Caso 3</strong><br />
+            Tras 30 s de VP efectiva, FC sigue &lt;60/min.
+            <div id="ans-neo-3" class="hidden-answer">
+              → Añadir compresiones con relación 3:1, reevaluando cada 30 s.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_neonato.gif" alt="Fede Bot neonatología" />
+      </div>
+    </section>
+
+    <!-- SLIDE 23: Video neonatal -->
+    <section class="slide" data-index="22">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          REANIMACIÓN NEONATAL
+        </div>
+        <span class="pill-short">Video</span>
+      </div>
+      <div class="layout-one">
+        <h2>De la sala de partos al NICU</h2>
+        <p style="margin-top:8px;max-width:620px;">
+          Este video ayuda a visualizar cómo se organiza el equipo en un paro de
+          un recién nacido que requiere reanimación.
+        </p>
+        <button class="btn-nav primary" data-video-src="reanimacion_neonatal.mp4" data-next-slide="none" style="margin-top:12px;">
+          Ver video de reanimación neonatal
+        </button>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje_neonato.gif" alt="Fede Bot neonatología" />
+      </div>
+    </section>
+
+    <!-- BLOQUE CASOS INTEGRALES -->
+
+    <!-- SLIDE 24: Casos integradores -->
+    <section class="slide" data-index="23">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          ACTIVIDAD FINAL
+        </div>
+        <span class="pill-short">¿Qué haría Fede?</span>
+      </div>
+      <div class="layout-one">
+        <h2>Aplicando SVB en 3 edades</h2>
+        <p style="margin-top:8px;max-width:640px;">
+          Integrá todo lo visto eligiendo la primera intervención y el algoritmo adecuado.
+        </p>
+        <div class="columns-3">
+          <div class="case-card" data-reveal-answer="ans-final-1">
+            <strong>Adulto en gimnasio</strong><br />
+            Colapsa tras esfuerzo, no responde, no respira normalmente.
+            <div id="ans-final-1" class="hidden-answer">
+              → SVB adulto: seguridad, pedir ayuda/DEA, valorar respiración/pulso ≤10 s, RCP 30:2 + DEA precoz.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-final-2">
+            <strong>Niño en pileta</strong><br />
+            Extraído del agua, inconsciente, respira con boqueos.
+            <div id="ans-final-2" class="hidden-answer">
+              → SVB pediátrico: 5 ventilaciones iniciales, luego ciclos 30:2 (1 reanimador) y activar SEM.
+            </div>
+          </div>
+          <div class="case-card" data-reveal-answer="ans-final-3">
+            <strong>Neonato en parto</strong><br />
+            No respira a los 30 s, FC 70/min.
+            <div id="ans-final-3" class="hidden-answer">
+              → Reanimación neonatal: VP inmediata, ajustes de máscara y presión, reevaluar FC a 30 s.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 25: Tabla global de comparaciones -->
+    <section class="slide" data-index="24">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          RCP BÁSICA
+        </div>
+        <span class="pill-short">Cuadro resumen</span>
+      </div>
+      <div class="layout-one">
+        <h2>Adulto, pediátrico y neonato de un vistazo</h2>
+        <div class="table-grid">
+          <div class="table-col">
+            <div class="label-chip">Adulto</div>
+            <ul>
+              <li>Frecuencia: 100–120/min.</li>
+              <li>Profundidad: 5–6 cm.</li>
+              <li>Relación: 30:2 (todos).</li>
+              <li>DEA: estándar.</li>
+            </ul>
+          </div>
+          <div class="table-col">
+            <div class="label-chip">Pediátrico</div>
+            <ul>
+              <li>Frecuencia: 100–120/min.</li>
+              <li>Profundidad: 1/3 del tórax (≈4 cm lactantes, 5 cm niños).</li>
+              <li>Relación: 30:2 (1 reanimador), 15:2 (2 reanimadores).</li>
+              <li>DEA: con atenuador si disponible.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="table-grid" style="margin-top:10px;">
+          <div class="table-col">
+            <div class="label-chip">Neonato</div>
+            <ul>
+              <li>Prioridad: ventilación eficaz a 30/min.</li>
+              <li>Compresiones solo si FC &lt;60/min tras 30 s de VP eficaz.</li>
+              <li>Relación 3:1 (90 compresiones / 30 ventilaciones/min).</li>
+              <li>Monitoreo de temperatura y saturación por minuto.</li>
+            </ul>
+          </div>
+          <div class="table-col">
+            <div class="label-chip">En común</div>
+            <ul>
+              <li>Seguridad de la escena y trabajo en equipo.</li>
+              <li>Algoritmos claros, reevaluación constante.</li>
+              <li>Enfoque en calidad más que en “hacer muchas cosas”.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- SLIDE 26: Cierre -->
+    <section class="slide" data-index="25">
+      <div class="slide-header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          CIERRE
+        </div>
+        <span class="pill-short">Próximo paso</span>
+      </div>
+      <div class="layout-one">
+        <h2>De la teoría al maniquí</h2>
+        <div class="card-soft">
+          <div class="card-title">Lo que deberías llevarte</div>
+          <ul style="font-size:14px;">
+            <li>Tener claro el algoritmo de SVB en adulto, niño y neonato.</li>
+            <li>Recordar las cifras clave de compresión y ventilación en cada grupo etario.</li>
+            <li>Entender por qué ventilamos más en pediatría/neonatal y desfibrilamos más en adultos.</li>
+          </ul>
+        </div>
+        <div class="card-soft" style="margin-top:10px;">
+          <div class="card-title">En la próxima clase</div>
+          <p style="font-size:14px;margin-top:6px;">
+            Pasaremos a la práctica en maniquíes, con feedback de calidad de compresiones y ventilaciones.
+            Traé tus dudas anotadas de esta unidad para transformarlas en destrezas concretas.
+          </p>
+        </div>
+      </div>
+      <div class="persona-avatar">
+        <img src="personaje.gif" alt="Fede Bot" />
+      </div>
+    </section>
+
+    <!-- Modal de video -->
+    <div class="video-modal-backdrop" id="videoModal">
+      <div class="video-modal">
+        <div class="video-modal-header">
+          <span id="videoTitle">Recurso multimedia</span>
+          <button class="video-close-btn" id="videoCloseBtn">&times;</button>
+        </div>
+        <video id="videoPlayer" controls></video>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-left">
+        <span><strong>FICDE</strong> · Unidad 2 - SVB</span>
+        <span>|</span>
+        <span id="slideCounter">Slide 1 de 26</span>
+      </div>
+      <div class="footer-right">
+        <div class="progress-dots" id="progressDots"></div>
+        <button class="btn-nav" id="prevBtn" disabled>
+          ← <span class="kbd">←</span>
+        </button>
+        <button class="btn-nav primary" id="nextBtn">
+          <span class="kbd">→</span> →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    let slides = Array.from(document.querySelectorAll(".slide"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressDots = document.getElementById("progressDots");
+    const slideCounter = document.getElementById("slideCounter");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const soundBtn = document.getElementById("soundBtn");
+    let musicEnabled = false;
+    let soundEnabled = true;
+    let audioContext;
+
+    function initAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      initAudio();
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+
+      switch(type) {
+        case 'next':
+          oscillator.frequency.value = 800;
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+          break;
+        case 'prev':
+          oscillator.frequency.value = 600;
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+          break;
+        case 'click':
+          oscillator.frequency.value = 1000;
+          gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.08);
+          break;
+        case 'close':
+          oscillator.frequency.value = 500;
+          gainNode.gain.setValueAtTime(0.25, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.12);
+          break;
+      }
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.2);
+    }
+
+    function renderDots() {
+      progressDots.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (idx === current ? " active" : "");
+        progressDots.appendChild(dot);
+      });
+    }
+
+    function showSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove("active");
+      current = index;
+      slides[current].classList.add("active");
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      slideCounter.textContent = `Slide ${current + 1} de ${slides.length}`;
+      renderDots();
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      musicBtn.classList.toggle("active", musicEnabled);
+      if (musicEnabled) {
+        try {
+          bgMusic.volume = 0.2;
+          bgMusic.play().catch(() => {});
+        } catch (e) {}
+        playSound('click');
+      } else {
+        bgMusic.pause();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      soundBtn.classList.toggle("active", soundEnabled);
+      if (soundEnabled) playSound('click');
+    }
+
+    musicBtn.addEventListener("click", toggleMusic);
+    soundBtn.addEventListener("click", toggleSound);
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) {
+        playSound('prev');
+        showSlide(current - 1);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < slides.length - 1) {
+        playSound('next');
+        showSlide(current + 1);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        if (current < slides.length - 1) {
+          playSound('next');
+          showSlide(current + 1);
+        }
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        if (current > 0) {
+          playSound('prev');
+          showSlide(current - 1);
+        }
+      } else if (e.key === "m" || e.key === "M") {
+        toggleMusic();
+      } else if (e.key === "s" || e.key === "S") {
+        toggleSound();
+      }
+    });
+
+    // Click global para iniciar AudioContext
+    document.addEventListener("click", () => {
+      initAudio();
+    }, { once: true });
+
+    // Navegación rápida por tags
+    document.querySelectorAll(".tag[data-jump-to]").forEach(tag => {
+      tag.addEventListener("click", () => {
+        const idx = parseInt(tag.getAttribute("data-jump-to"), 10);
+        if (!isNaN(idx)) {
+          playSound('click');
+          showSlide(idx);
+        }
+      });
+    });
+
+    // Revelar respuestas
+    document.querySelectorAll("[data-reveal-answer]").forEach(el => {
+      el.addEventListener("click", () => {
+        playSound('click');
+        const id = el.getAttribute("data-reveal-answer");
+        const ans = document.getElementById(id);
+        if (ans) {
+          ans.style.display = ans.style.display === "block" ? "none" : "block";
+        }
+      });
+    });
+
+    // Modal de video
+    const videoModal = document.getElementById("videoModal");
+    const videoPlayer = document.getElementById("videoPlayer");
+    const videoCloseBtn = document.getElementById("videoCloseBtn");
+    const videoTitle = document.getElementById("videoTitle");
+    let pendingNext = null;
+
+    function openVideo(src, title, nextMode) {
+      if (!src) return;
+      pendingNext = nextMode || null;
+      videoTitle.textContent = title || "Recurso multimedia";
+      videoPlayer.src = src;
+      videoPlayer.currentTime = 0;
+      videoModal.style.display = "flex";
+      videoPlayer.play().catch(() => {});
+      playSound('click');
+    }
+
+    function closeVideo() {
+      videoPlayer.pause();
+      videoPlayer.currentTime = 0;
+      videoModal.style.display = "none";
+      playSound('close');
+      if (pendingNext === "next") {
+        showSlide(current + 1);
+      }
+      pendingNext = null;
+    }
+
+    videoCloseBtn.addEventListener("click", closeVideo);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) {
+        closeVideo();
+      }
+    });
+
+    document.querySelectorAll("[data-video-src]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-video-src");
+        const nextMode = btn.getAttribute("data-next-slide");
+        const title = btn.textContent.trim();
+        openVideo(src, title, nextMode);
+      });
+    });
+
+    renderDots();
+    slideCounter.textContent = `Slide 1 de ${slides.length}`;
+  </script>
+</body>
+</html>
